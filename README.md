@@ -1,5 +1,9 @@
 # Tower Site Assistant
 
+## Live demo
+
+https://tower-site-assistant-ans.streamlit.app
+
 A LangChain agent that answers field-engineer questions by combining **manuals/SOPs**,
 **visual evidence** and **site/incident records**, and returns an evidence-based answer with
 citations. Streamlit front end, Gemini for reasoning and vision.
@@ -35,13 +39,13 @@ Streamlit caches the models and the store, so later questions are fast.
 
 ## What it does
 
-| Tool | Purpose | How |
-|---|---|---|
-| `knowledge_search` | warning codes, procedures, safety rules | query decomposition → BM25 + Chroma hybrid (RRF) → filters → rerank 20→4 |
-| `image_analysis` | read a panel photo or diagram | the image goes straight to Gemini; visible facts only |
-| `artifact_retrieval` | find reference diagrams / panel captures | `artifact_catalogue.json` |
-| `site_lookup` | recorded equipment model for a site | exact filter on `site_register.csv` |
-| `site_history` | past incidents at a site | exact filters on `incident_history.csv` |
+| Tool                 | Purpose                                  | How                                                                      |
+| -------------------- | ---------------------------------------- | ------------------------------------------------------------------------ |
+| `knowledge_search`   | warning codes, procedures, safety rules  | query decomposition → BM25 + Chroma hybrid (RRF) → filters → rerank 20→4 |
+| `image_analysis`     | read a panel photo or diagram            | the image goes straight to Gemini; visible facts only                    |
+| `artifact_retrieval` | find reference diagrams / panel captures | `artifact_catalogue.json`                                                |
+| `site_lookup`        | recorded equipment model for a site      | exact filter on `site_register.csv`                                      |
+| `site_history`       | past incidents at a site                 | exact filters on `incident_history.csv`                                  |
 
 Every answer uses four headings: **Findings**, **Source references**, **Approved guidance**,
 **Escalation**.
