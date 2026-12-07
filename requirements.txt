@@ -1,0 +1,15 @@
+# Tower Site Assistant
+langchain>=1.5
+langchain-core>=1.8
+langchain-classic>=1.1          # EnsembleRetriever (RRF)
+langchain-community>=0.4        # BM25Retriever
+langchain-text-splitters>=1.2
+langchain-google-genai>=4.5     # Gemini
+langchain-huggingface>=1.3
+langchain-chroma>=1.0
+chromadb>=1.0
+sentence-transformers>=6.0      # embeddings + cross-encoder reranker
+rank-bm25>=0.2
+streamlit>=1.40
+python-dotenv>=1.0
+pydantic>=2.0
