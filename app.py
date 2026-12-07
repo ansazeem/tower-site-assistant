@@ -111,7 +111,7 @@ if question:
         tmp.write_bytes(uploaded.getvalue())
         image_path = tools.register_upload(tmp)
 
-    _load_store(), _load_reranker()
+    _ = (_load_store(), _load_reranker())
     with st.chat_message("assistant"), st.spinner("Consulting manuals, images and records..."):
         try:
             entry = agent_mod.ask(question, site_id=site_id,
